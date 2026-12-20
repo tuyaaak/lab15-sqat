@@ -79,4 +79,16 @@ class CalculatorTest {
         );
         assertEquals("0-д хуваах боломжгүй", exception.getMessage());
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн тохиолдол")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(1, 2));
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь 0")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(5, 0));
+    }
 }
