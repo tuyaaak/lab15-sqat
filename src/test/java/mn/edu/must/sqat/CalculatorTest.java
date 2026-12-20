@@ -73,6 +73,10 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: 0-д хуваахад exception")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> calc.divide(10, 0)
+        );
+        assertEquals("0-д хуваах боломжгүй", exception.getMessage());
     }
 }
